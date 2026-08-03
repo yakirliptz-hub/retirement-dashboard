@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>דשבורד פרישה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f2740;
+    --navy2:#173a5e;
+    --steel:#3d6a91;
+    --slate:#5b7b96;
+    --paper:#f4f1ea;
+    --paper2:#ffffff;
+    --line:#dce3e8;
+    --gold:#b8873b;
+    --gold-light:#f3e3c8;
+    --good:#2f7a52;
+    --good-bg:#e5f3ea;
+    --warn:#a35c1f;
+    --warn-bg:#fbecd9;
+    --urgent:#a3311f;
+    --urgent-bg:#fbe2dd;
+    --ink:#1c2b38;
+    --ink-soft:#5c6b78;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Heebo',sans-serif;
+    line-height:1.55;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 80px;}
+
+  /* HEADER */
+  header.hero{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,#20507c 100%);
+    border-radius:18px;
+    color:#f4f1ea;
+    padding:34px 32px 28px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(15,39,64,.25);
+  }
+  header.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:radial-gradient(circle at 88% 12%, rgba(184,135,59,.35), transparent 45%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  h1{
+    font-family:'Frank Ruhl Libre',serif;
+    font-weight:900;
+    font-size:34px;
+    margin:0 0 6px;
+    letter-spacing:.2px;
+  }
+  .hero-sub{
+    color:#cfe0ef;
+    font-size:15px;
+    margin-bottom:20px;
+  }
+  .hero-facts{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .fact-chip{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:999px;
+    padding:8px 16px;
+    font-size:13.5px;
+    color:#eaf1f8;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .fact-chip b{color:#fff;font-weight:700;}
+  .fact-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);}
+
+  /* SETUP CARD */
+  .setup-card{
+    margin-top:-18px;
+    position:relative;
+    z-index:2;
+    background:var(--paper2);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:18px 22px;
+    box-shadow:0 6px 18px rgba(15,39,64,.08);
+    display:flex;
+    flex-wrap:wrap;
+    align-items:flex-end;
+    gap:18px;
+    margin-bottom:16px;
+  }
+  .setup-field{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .setup-field label{
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--navy);
+  }
+  .setup-field input, .setup-field select{
+    font-family:'Heebo',sans-serif;
+    font-size:14px;
+    padding:9px 12px;
+    border-radius:9px;
+    border:1.5px solid var(--line);
+    background:var(--paper);
+    color:var(--ink);
+    min-width:190px;
+  }
+  .setup-field input:focus, .setup-field select:focus{
+    outline:none;
+    border-color:var(--steel);
+  }
+  .setup-note{
+    font-size:12px;
+    color:var(--ink-soft);
+    flex:1;
+    min-width:200px;
+  }
+
+  /* PROGRESS BAR */
+  .progress-card{
+    margin-top:-18px;
+    position:relative;
+    z-index:2;
+    background:var(--paper2);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:18px 22px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    box-shadow:0 6px 18px rgba(15,39,64,.08);
+  }
+  .progress-num{
+    font-family:'Frank Ruhl Libre',serif;
+    font-weight:900;
+    font-size:30px;
+    color:var(--navy);
+    white-space:nowrap;
+  }
+  .progress-track{
+    flex:1;
+    height:10px;
+    background:#e9edf0;
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg,var(--gold),#d9a85c);
+    border-radius:6px;
+    transition:width .4s ease;
+    width:0%;
+  }
+  .progress-label{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+
+  /* NAV TABS */
+  nav.tabs{
+    display:flex;
+    gap:6px;
+    margin:26px 0 18px;
+    border-bottom:2px solid var(--line);
+    overflow-x:auto;
+  }
+  .tab-btn{
+    background:none;
+    border:none;
+    font-family:'Heebo',sans-serif;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    padding:10px 16px;
+    cursor:pointer;
+    border-bottom:3px solid transparent;
+    white-space:nowrap;
+    transition:.15s;
+  }
+  .tab-btn:hover{color:var(--navy);}
+  .tab-btn.active{color:var(--navy);border-bottom-color:var(--gold);}
+
+  .panel{display:none;}
+  .panel.active{display:block;animation:fadeIn .25s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+  h2.section-title{
+    font-family:'Frank Ruhl Libre',serif;
+    font-size:20px;
+    font-weight:700;
+    color:var(--navy);
+    margin:26px 0 12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  h2.section-title:first-child{margin-top:6px;}
+  h2.section-title .num{
+    font-size:12px;
+    background:var(--navy);
+    color:#fff;
+    border-radius:50%;
+    width:22px;height:22px;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;
+  }
+
+  /* TASK CARDS */
+  .task{
+    background:var(--paper2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 18px;
+    margin-bottom:10px;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    transition:.15s;
+  }
+  .task.done{opacity:.55;}
+  .task:hover{border-color:var(--steel);}
+  .task input[type=checkbox]{
+    appearance:none;
+    width:22px;height:22px;
+    min-width:22px;
+    border:2px solid var(--slate);
+    border-radius:6px;
+    margin-top:2px;
+    cursor:pointer;
+    position:relative;
+    transition:.15s;
+  }
+  .task input[type=checkbox]:checked{
+    background:var(--good);
+    border-color:var(--good);
+  }
+  .task input[type=checkbox]:checked::after{
+    content:"✓";
+    color:#fff;
+    font-size:14px;
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+  }
+  .task-body{flex:1;min-width:0;}
+  .task-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .task-title{
+    font-weight:700;
+    font-size:15.5px;
+    color:var(--ink);
+  }
+  .task.done .task-title{text-decoration:line-through;color:var(--ink-soft);}
+  .task-desc{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin-top:5px;
+  }
+  .badge{
+    font-size:11.5px;
+    font-weight:700;
+    padding:4px 10px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .badge.urgent{background:var(--urgent-bg);color:var(--urgent);}
+  .badge.warn{background:var(--warn-bg);color:var(--warn);}
+  .badge.good{background:var(--good-bg);color:var(--good);}
+  .badge.info{background:#e6edf3;color:var(--steel);}
+
+  /* RIGHTS CARDS GRID */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+    gap:14px;
+  }
+  .rcard{
+    background:var(--paper2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 20px;
+    border-top:4px solid var(--steel);
+  }
+  .rcard.gold{border-top-color:var(--gold);}
+  .rcard h3{
+    font-size:15.5px;
+    margin:0 0 8px;
+    color:var(--navy);
+    font-weight:700;
+  }
+  .rcard p{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin:0 0 6px;
+  }
+  .rcard ul{
+    margin:6px 0 0;
+    padding-inline-start:18px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  .rcard li{margin-bottom:3px;}
+  .rcard .tag{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    color:var(--gold);
+    background:var(--gold-light);
+    padding:2px 9px;
+    border-radius:999px;
+    margin-bottom:8px;
+  }
+
+  /* CONTACTS */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:14px;
+  }
+  .ccard{
+    background:var(--paper2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 18px;
+  }
+  .ccard h4{
+    margin:0 0 8px;
+    font-size:14.5px;
+    color:var(--navy);
+    font-weight:700;
+  }
+  .ccard .row{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    color:var(--ink-soft);
+    padding:4px 0;
+    border-top:1px dashed var(--line);
+  }
+  .ccard .row:first-of-type{border-top:none;}
+  .ccard .row b{color:var(--ink);font-weight:600;direction:ltr;text-align:left;}
+
+  footer{
+    margin-top:36px;
+    text-align:center;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+
+  @media(max-width:560px){
+    h1{font-size:26px;}
+    .progress-card{flex-wrap:wrap;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">מרכז פרישה — משטרת ישראל</div>
+    <h1>דשבורד הפרישה שלי</h1>
+    <div class="hero-sub">ריכוז זכויות, הטבות ומשימות לביצוע לאחר היציאה לגמלאות</div>
+  </header>
+
+  <div class="setup-card">
+    <div class="setup-field">
+      <label for="retireDateInput">תאריך הפרישה שלך</label>
+      <input type="date" id="retireDateInput">
+    </div>
+    <div class="setup-field">
+      <label for="pensionTrackInput">מסלול הפנסיה שלך</label>
+      <select id="pensionTrackInput">
+        <option value="budget">תקציבית</option>
+        <option value="accrual">צוברת</option>
+        <option value="unsure">לא בטוח / משולב</option>
+      </select>
+    </div>
+    <div class="setup-note">הדשבורד יתאים אוטומטית את המועדים והכרטיסים למה שהזנת. הנתונים נשמרים רק במכשיר שלך.</div>
+  </div>
+
+  <div class="progress-card">
+    <div class="progress-num" id="progressNum">0%</div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">טוען משימות…</div>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="tasks">✅ משימות ומועדים</button>
+    <button class="tab-btn" data-tab="rights">💶 זכויות והטבות כספיות</button>
+    <button class="tab-btn" data-tab="admin">📋 מידע מנהלי</button>
+    <button class="tab-btn" data-tab="contacts">☎️ אנשי קשר</button>
+  </nav>
+
+  <!-- TASKS PANEL -->
+  <section class="panel active" id="panel-tasks">
+
+    <h2 class="section-title"><span class="num">1</span> דחוף — מועדים תלויי-זמן מיום הפרישה</h2>
+    <div id="tasksUrgent"></div>
+
+    <h2 class="section-title"><span class="num">2</span> כדאי לטפל בקרוב</h2>
+    <div id="tasksSoon"></div>
+
+    <h2 class="section-title"><span class="num">3</span> לבדוק / לוודא מול היחידה</h2>
+    <div id="tasksCheck"></div>
+
+  </section>
+
+  <!-- RIGHTS PANEL -->
+  <section class="panel" id="panel-rights">
+    <h2 class="section-title"><span class="num">$</span> קצבה חודשית</h2>
+    <div class="grid">
+      <div class="rcard gold" data-track="budget">
+        <span class="tag">תקציבית · הבסיס לקצבה</span>
+        <h3>נוסחת הקצבה</h3>
+        <p>2% קצבה בגין כל שנת שירות. טווח כללי 20%–70%, על בסיס משכורת קובעת (כולל גרירת ותקי פעילות עד 90% ותמריץ נגדים).</p>
+      </div>
+      <div class="rcard gold" data-track="budget">
+        <span class="tag">תקציבית · הגדלת מפכ"ל 100(א)</span>
+        <h3>הגדלה אוטומטית</h3>
+        <p>לזכאים (15 שנות שירות בפועל + פרישה מגיל 50 ומעלה או מטעמי בריאות): נוסחה = (שנות שירות − 13) ÷ 4. מקסימום 3 שנות הגדלה = 6% נוספים, עד לתקרת 70%.</p>
+      </div>
+      <div class="rcard" data-track="budget">
+        <span class="tag">תקציבית · היוון</span>
+        <h3>הלוואת היוון (למי שזכאי)</h3>
+        <p>ניתנת חודש לאחר הפרישה, עד 25% מהקצבה הצפויה ב-6 השנים הבאות. זכאות לילידי 1966 ומטה בתפקידים/רמות פעילות מסוימות. ניתנת פעם אחת בלבד וללא אפשרות פירעון מוקדם.</p>
+      </div>
+      <div class="rcard gold" data-track="accrual">
+        <span class="tag">צוברת · הבסיס לקצבה</span>
+        <h3>קצבה מקרן הפנסיה</h3>
+        <p>עד גיל 60, בהיעדר הסכם פנסיית גישור, משולמות מפרעות ע"ח פנסיית הגישור (מתווה איצקוביץ'). לאחר גיל 60 ניתן לפנות לקרן הפנסיה לקבלת קצבה חודשית לפי הצבירה בקרן.</p>
+      </div>
+      <div class="rcard" data-track="accrual">
+        <span class="tag">צוברת · השלמת פיצויים</span>
+        <h3>השלמת פיצויים</h3>
+        <p>28% מהמשכורת הקובעת (כולל תוספת הבראה) לכל שנת שירות. אם המשטרה כבר הפקידה פיצויים בשיעור 8.33% לאורך השירות — אין זכאות נוספת בפרישה, כדאי לבדוק זאת מול תלוש/דוח הפקדות.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title"><span class="num">$</span> מענקים חד-פעמיים</h2>
+    <div class="grid">
+      <div class="rcard">
+        <h3>מענק כוחות הביטחון</h3>
+        <p>חצי משכורת קובעת לכל שנת שירות, עד מקסימום 12 משכורות. פטור ממס בהתאם לתקרה השנתית (13,750 ש"ח לכל שנת שירות ב-2026). ניתן לקבל מקדמה של עד 90% החל מ-3 חודשים לפני הפרישה — <b>כבר בוצע/אמור להתבצע</b>.</p>
+      </div>
+      <div class="rcard">
+        <h3>מענק "מפקד לוחם"</h3>
+        <p>לקצינים ששירתו בתפקידים/יחידות מזכות בתוספת "מפקד לוחם" — כדאי לוודא מול היחידה (לה"ב, סייבר) האם רלוונטי לפי תפקידים ששימשו.</p>
+      </div>
+      <div class="rcard">
+        <h3>מענק שנים עודפות</h3>
+        <p>בפרישת גיל בלבד, לשוטר עם מעל 35 שנות שירות מוכרות — משכורת קובעת אחת לכל שנת שירות מעבר ל-35 שנה. יש לבדוק זכאות מול שנות השירות המדויקות.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title"><span class="num">$</span> תשלומים שוטפים בשנת הפרישה</h2>
+    <div class="grid">
+      <div class="rcard">
+        <h3>מענק יובל</h3>
+        <p>אם תוגמלת במענק יובל כפעיל — הזכאות ממשיכה גם כגמלאי, בשיעור 60% מהקצבה. משולם עם קצבת ספטמבר (30/09).</p>
+      </div>
+      <div class="rcard">
+        <h3>דמי הבראה</h3>
+        <p>זכאות בשיעור הימים שהיו לך כפעיל, בכפוף לשיעור הקצבה. משולם עם קצבת יוני (30/06) — ייתכן ורלוונטי כבר לשנה הבאה.</p>
+      </div>
+      <div class="rcard">
+        <h3>קצובת ביגוד</h3>
+        <p>במקום נקודות אישיות, החל מהשנה העוקבת לפרישה, בכפוף לשיעור הקצבה. משולם עם קצבת יולי (31/07).</p>
+      </div>
+      <div class="rcard">
+        <h3>פדיון ימי חופשה</h3>
+        <p>פדיון כספי (חייב במס) של ימי חופשה שלא מומשו עד מועד הפרישה, בכפוף לאישור דו"חות נוכחות ע"י ק' אמ"ש. כדאי לוודא שהדיווח הועבר.</p>
+      </div>
+      <div class="rcard">
+        <h3>פיצוי אי-היעדרות מחמת מחלה</h3>
+        <p>תשלום בגין הפרש בין מכסת ימי המחלה הצבורה לבין הימים שנוצלו בפועל, לפי נוסחת שלבים (מכסה ← יתרה ← מפתח % לפי גיל/עילת פרישה ← ימי פיצוי). מחושב ומדווח ע"י אמ"ש/רווחה.</p>
+      </div>
+      <div class="rcard" data-track="budget">
+        <span class="tag">תקציבית</span>
+        <h3>שארים</h3>
+        <p>קצבת שארים לבן/בת זוג ולילדים עד גיל 20-21 (תקרה 100% מהקצבה, חלוקה 60% לבן/בת זוג + 15% לכל יתום). לא מופסקת בנישואין מחדש. כדאי לוודא עדכון מוטבים.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN PANEL -->
+  <section class="panel" id="panel-admin">
+    <h2 class="section-title"><span class="num">i</span> פרטים כלליים</h2>
+    <div class="grid">
+      <div class="rcard">
+        <h3>נופש משפחות בשנת הפרישה</h3>
+        <p>זכאות מותנית ב-3 חודשי עבודה מלאים באותה שנה (לא כולל חופשת הפרישה). יש לממש עד מועד הפרישה — אם הוזמן נופש טרם סוכם מועד הפרישה, ייתכן חיוב בהשבת עלות.</p>
+      </div>
+      <div class="rcard">
+        <h3>נופש משפחות לאחר הפרישה</h3>
+        <p>ניתן להזמין נופש בתשלום מוזל דרך <b>policenofesh.co.il</b> (שם משתמש ת"ז, סיסמה מ.א). הזמנה עד חודש מראש, תשלום באשראי בלבד. חוליית נופש: 02-5428090 שלוחה 5.</p>
+      </div>
+      <div class="rcard">
+        <h3>טלפון סלולרי משטרתי</h3>
+        <p>יש להחזיר את המכשיר לקצין הטכנולוגיות (עד דרגת רפ"ק) או לרכוש לפי מחיר מכרז (מסג"ן ומעלה). המסלול עובר אוטומטית ל"פלאפון" פרטי — ניתן לנייד קו לכל חברה בעצמאות.</p>
+      </div>
+      <div class="rcard">
+        <h3>כרטיס מולטיפאס</h3>
+        <p>יתרת נקודות מדים תומר אוטומטית לנקודות אישיות תוך 3 חודשים ממועד הפרישה. מוקד תמיכה: 04-8561600.</p>
+      </div>
+      <div class="rcard">
+        <h3>שיוך יחידת רווחה</h3>
+        <p>ניתן לבחור להשתייך ליחידת רווחה שונה מהמקורית. לפני הפרישה — באחריות מרכז פרישה. לאחר הפרישה — יש ליזום מול היחידה החדשה.</p>
+      </div>
+      <div class="rcard">
+        <h3>עבודה נוספת בחופשת פרישה</h3>
+        <p>עבודה בשכר אינה מאושרת בחופשת הפרישה עצמה. עבודה נוספת/התנדבות דורשת אישור ממחלקת משמעת (דרך קצין אמ"ש יחידתי). אסור להשתמש ברכב צמוד לעבודה נוספת.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title"><span class="num">i</span> תעסוקה והכשרות (רשות)</h2>
+    <div class="grid">
+      <div class="rcard">
+        <h3>העסקה במ"י (שמ"ז)</h3>
+        <p>אפשרות להעסקה בחלקיות משרה החל מחצי שנה מיום הפרישה (מגיל 57 בפרישת גיל/מוקדמת) — דרך היחידות.</p>
+      </div>
+      <div class="rcard">
+        <h3>תכנית "הטובים לחינוך"</h3>
+        <p>הכשרת פורשי משטרה להסבה לחינוך. לפרטים: מוטי שגיא, 050-6290302.</p>
+      </div>
+      <div class="rcard">
+        <h3>ארגונים לתעסוקת 50+</h3>
+        <p>עמותת "אמצע הדרך" וארגון "והדרת" מסייעים באיתור תעסוקה בשכר לגילאי 50 ומעלה.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS PANEL -->
+  <section class="panel" id="panel-contacts">
+    <h2 class="section-title"><span class="num">☎</span> נותני שירות עיקריים</h2>
+    <div class="contact-grid">
+      <div class="ccard">
+        <h4>מרכז פרישה</h4>
+        <div class="row">מייל<b>g_prisha@police.gov.il</b></div>
+        <div class="row">אתר<b>Merkaz-prisha.app.police.gov.il</b></div>
+        <div class="row">מוקד גמלאים<b>2227*</b></div>
+        <div class="row">שעות<b>ב', ד' 08:30–13:00</b></div>
+        <div class="row">וואטסאפ חוליית גמלאים<b>050-5069639</b></div>
+      </div>
+      <div class="ccard">
+        <h4>מוקד גמלאים בחשבות</h4>
+        <div class="row">נושאים שכריים<b>02-5427777</b></div>
+        <div class="row">שעות<b>א'–ה' 09:00–14:00</b></div>
+      </div>
+      <div class="ccard">
+        <h4>קרנות השוטרים</h4>
+        <div class="row">טלפון קרנות<b>03-6305000</b></div>
+        <div class="row">ביטוח קרנות<b>03-6305050</b></div>
+        <div class="row">מייל<b>lilian@kranot.org.il</b></div>
+      </div>
+      <div class="ccard">
+        <h4>ביטוח שיניים</h4>
+        <div class="row">הפניקס<b>03-7331148</b></div>
+        <div class="row">חו' שיניים/מטא"ר<b>02-5428492</b></div>
+      </div>
+      <div class="ccard">
+        <h4>איגוד הגמלאים</h4>
+        <div class="row">טלפון<b>03-6801285</b></div>
+        <div class="row">מייל<b>igodhagimlaim@gmail.com</b></div>
+      </div>
+      <div class="ccard">
+        <h4>נשות השוטרים והסוהרים</h4>
+        <div class="row">טלפון<b>08-9212281</b></div>
+        <div class="row">מייל<b>neshot2@neshot.org.il</b></div>
+      </div>
+      <div class="ccard">
+        <h4>איפ"א</h4>
+        <div class="row">טלפון<b>03-6833174</b></div>
+        <div class="row">מייל<b>zivab@ipa-israel.org.il</b></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    דשבורד אישי · מבוסס על מצגת "ימי הכנה לפרישה" ומרכז הפרישה, משטרת ישראל · המידע כללי ואינו מהווה ייעוץ פנסיוני/מיסויי
+  </footer>
+</div>
+
+<script>
+let RETIRE = null; // set once the person enters their retirement date
+let PENSION_TRACK = 'budget';
+
+function daysBetween(a,b){ return Math.round((b-a)/(1000*60*60*24)); }
+function addDays(date, n){ const d=new Date(date); d.setDate(d.getDate()+n); return d; }
+function fmt(d){ return d.toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'numeric'}); }
+function toInputValue(d){
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  const dd = String(d.getDate()).padStart(2,'0');
+  return yyyy+'-'+mm+'-'+dd;
+}
+
+const today = new Date();
+
+const tasks = [
+  {
+    id:'teeth',
+    group:'urgent',
+    title:'חידוש ביטוח שיניים',
+    desc:'עם הפרישה ביטוח השיניים המשטרתי מסתיים. לחדש רצף ביטוחי מול הפניקס תוך 120 יום מהפרישה.',
+    dueOffset: 120
+  },
+  {
+    id:'multipass',
+    group:'urgent',
+    title:'לוודא המרת נקודות מולטיפאס',
+    desc:'יתרת נקודות מדים אמורה להתמיר אוטומטית לנקודות אישיות תוך 3 חודשים מהפרישה — כדאי לבדוק בכרטיס שזה קרה.',
+    dueOffset: 90
+  },
+  {
+    id:'pension-advice',
+    group:'urgent',
+    title:'החזר עלות ייעוץ מס / פנסיוני',
+    desc:'ניתן לקבל החזר של עד 1,200–1,800 ש"ח על ייעוץ פנסיוני/מס. יש להגיש קבלה מקורית + רישיון יועץ. הזכאות בתוקף עד שנה ממועד הפרישה.',
+    dueOffset: 365
+  },
+  {
+    id:'tuition',
+    group:'soon',
+    title:'השתתפות בשכר לימוד',
+    desc:'החזר לקורסים בעלי אוריינטציה תעסוקתית או לימודי שפות, שהחלו מיציאה לחופשה ועד שנתיים ממועד הפרישה. קורס עד 89 יום — פטור ממס.',
+    dueOffset: 730
+  },
+  {
+    id:'beneficiaries',
+    group:'soon',
+    title:'עדכון מוטבים',
+    desc:'לבדוק ולעדכן מוטבים בביטוח חיים, קופת גמל וקרן השתלמות (קרנות השוטרים / חברות הביטוח), וכן זכאי לקצבת שארים.',
+    dueOffset: null
+  },
+  {
+    id:'kranot',
+    group:'soon',
+    title:'הסדרת המשך חברות בקרנות השוטרים',
+    desc:'בפנסיה תקציבית החברות נמשכת ברציפות — לוודא אמצעי תשלום מעודכן להמשך ביטוח רפואי, מלגות והלוואות.',
+    dueOffset: null
+  },
+  {
+    id:'phone',
+    group:'soon',
+    title:'טיפול בטלפון הסלולרי המשטרתי',
+    desc:'להחזיר את המכשיר ליחידה (או לרכוש לפי דרגה), ולבדוק את מסלול "פלאפון" הפרטי החדש שנפתח אוטומטית.',
+    dueOffset: null
+  },
+  {
+    id:'vacation-pay',
+    group:'check',
+    title:'לוודא פדיון ימי חופשה וימי מחלה',
+    desc:'לוודא מול ק\' אמ"ש שדו"ח הנוכחות האחרון הועבר למרכז פרישה, ושבוצע תחשיב סופי לפיצוי ימי מחלה שלא נוצלו.',
+    dueOffset: null
+  },
+  {
+    id:'kohot-bitachon',
+    group:'check',
+    title:'לוודא תשלום יתרת מענק כוחות הביטחון',
+    desc:'המקדמה (עד 90%) אמורה להתקבל לפני הפרישה — לוודא שהיתרה שולמה במלואה ובחישוב הפטור ממס הנכון.',
+    dueOffset: null
+  },
+  {
+    id:'lucham',
+    group:'check',
+    title:'לבדוק זכאות למענק "מפקד לוחם"',
+    desc:'לבדוק מול היחידה האם תפקידים ששימשו בהם מזכים בתוספת "מפקד לוחם".',
+    dueOffset: null
+  },
+  {
+    id:'welfare-unit',
+    group:'check',
+    title:'לאשר שיוך יחידת רווחה',
+    desc:'לוודא שהשיוך ליחידת הרווחה המבוקשת עודכן במערכת, אם ביקשת לשנות מהיחידה המקורית.',
+    dueOffset: null
+  },
+  {
+    id:'personal-details',
+    group:'check',
+    title:'לוודא פרטים אישיים מעודכנים',
+    desc:'לוודא שמצב משפחתי, כתובת ומספר טלפון נייד מעודכנים נכון במערכת מרכז הפרישה.',
+    dueOffset: null
+  }
+];
+
+function badgeFor(task){
+  if(task.dueOffset === null || !RETIRE) return '<span class="badge info">ללא דדליין קבוע</span>';
+  const due = addDays(RETIRE, task.dueOffset);
+  const d = daysBetween(today, due);
+  if(d < 0) return '<span class="badge urgent">חלף המועד · '+fmt(due)+'</span>';
+  if(d <= 30) return '<span class="badge urgent">עד '+fmt(due)+' · '+d+' ימים</span>';
+  if(d <= 90) return '<span class="badge warn">עד '+fmt(due)+' · '+d+' ימים</span>';
+  return '<span class="badge good">עד '+fmt(due)+'</span>';
+}
+
+let checkedState = {};
+const TASKS_KEY = 'retirement-tasks-checked';
+const SETTINGS_KEY = 'retirement-settings';
+
+// window.storage only exists when this file is rendered inside Claude's
+// artifact viewer. When the file is downloaded and opened directly in a
+// browser (e.g. shared over WhatsApp), we fall back to the browser's own
+// localStorage so answers still persist between visits on that device.
+const hasClaudeStorage = (typeof window.storage !== 'undefined' && window.storage && typeof window.storage.get === 'function');
+
+async function storageGet(key){
+  try{
+    if(hasClaudeStorage){
+      const res = await window.storage.get(key);
+      return res && res.value ? res.value : null;
+    } else {
+      return localStorage.getItem(key);
+    }
+  }catch(e){ return null; }
+}
+
+async function storageSet(key, value){
+  try{
+    if(hasClaudeStorage){ await window.storage.set(key, value); }
+    else { localStorage.setItem(key, value); }
+  }catch(e){ console.error('storage save failed', e); }
+}
+
+async function loadState(){
+  const rawTasks = await storageGet(TASKS_KEY);
+  if(rawTasks){ try{ checkedState = JSON.parse(rawTasks); }catch(e){ checkedState = {}; } }
+
+  const rawSettings = await storageGet(SETTINGS_KEY);
+  let settings = null;
+  if(rawSettings){ try{ settings = JSON.parse(rawSettings); }catch(e){ settings = null; } }
+
+  if(settings && settings.retireDate){
+    RETIRE = new Date(settings.retireDate);
+    document.getElementById('retireDateInput').value = settings.retireDate;
+  }
+  if(settings && settings.pensionTrack){
+    PENSION_TRACK = settings.pensionTrack;
+    document.getElementById('pensionTrackInput').value = settings.pensionTrack;
+  }
+
+  applyTrackFilter();
+  render();
+}
+
+async function saveState(){
+  await storageSet(TASKS_KEY, JSON.stringify(checkedState));
+}
+
+async function saveSettings(){
+  await storageSet(SETTINGS_KEY, JSON.stringify({
+    retireDate: RETIRE ? toInputValue(RETIRE) : null,
+    pensionTrack: PENSION_TRACK
+  }));
+}
+
+function applyTrackFilter(){
+  document.querySelectorAll('.rcard[data-track]').forEach(card=>{
+    const track = card.getAttribute('data-track');
+    const show = (PENSION_TRACK === 'unsure') || (track === PENSION_TRACK);
+    card.style.display = show ? '' : 'none';
+  });
+}
+
+document.getElementById('retireDateInput').addEventListener('change', (e)=>{
+  if(e.target.value){
+    RETIRE = new Date(e.target.value);
+    saveSettings();
+    render();
+  }
+});
+
+document.getElementById('pensionTrackInput').addEventListener('change', (e)=>{
+  PENSION_TRACK = e.target.value;
+  applyTrackFilter();
+  saveSettings();
+});
+
+function renderGroup(containerId, groupKey){
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  tasks.filter(t=>t.group===groupKey).forEach(t=>{
+    const done = !!checkedState[t.id];
+    const div = document.createElement('div');
+    div.className = 'task'+(done?' done':'');
+    div.innerHTML = `
+      <input type="checkbox" ${done?'checked':''} data-id="${t.id}">
+      <div class="task-body">
+        <div class="task-top">
+          <div class="task-title">${t.title}</div>
+          ${badgeFor(t)}
+        </div>
+        <div class="task-desc">${t.desc}</div>
+      </div>`;
+    div.querySelector('input').addEventListener('change', (e)=>{
+      checkedState[t.id] = e.target.checked;
+      saveState();
+      render();
+    });
+    el.appendChild(div);
+  });
+}
+
+function updateProgress(){
+  const total = tasks.length;
+  const done = tasks.filter(t=>checkedState[t.id]).length;
+  const pct = total? Math.round(done/total*100) : 0;
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressNum').textContent = pct+'%';
+  document.getElementById('progressLabel').textContent = done+' מתוך '+total+' משימות הושלמו';
+}
+
+function render(){
+  renderGroup('tasksUrgent','urgent');
+  renderGroup('tasksSoon','soon');
+  renderGroup('tasksCheck','check');
+  updateProgress();
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+loadState();
+</script>
+</body>
+</html>
